@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # FastAPI application service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: document-extraction-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Google API Key
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+
+      # MongoDB connection (connecting to host machine MongoDB)
+      MONGODB_URI: ${MONGODB_URI}
+
+      # Application settings
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    
+    volumes:
+      # Mount source code for development (comment out for production)
+      - ./src:/app/src
+      - ./api:/app/api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
