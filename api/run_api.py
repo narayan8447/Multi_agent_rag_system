@@ -16,6 +16,7 @@ import logging
 
 from gemini_client import GeminiClient
 from file_handler import FileHandler
+from mongodb_client import MongoDBClient
 
 # Configure logging
 logging.basicConfig(
@@ -40,8 +41,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize Gemini client (will be created on first request)
+# Initialize clients (will be created on first request)
 gemini_client: GeminiClient = None
+mongodb_client: MongoDBClient = None
 
 
 def get_gemini_client() -> GeminiClient:
@@ -60,6 +62,22 @@ def get_gemini_client() -> GeminiClient:
     return gemini_client
 
 
+def get_mongodb_client() -> MongoDBClient:
+    """Get or create MongoDB client instance"""
+    global mongodb_client
+    if mongodb_client is None:
+        try:
+            mongodb_client = MongoDBClient()
+            logger.info("MongoDB client initialized successfully")
+        except Exception as e:
+            logger.error(f"Failed to initialize MongoDB client: {str(e)}")
+            raise HTTPException(
+                status_code=500,
+                detail="Failed to initialize database. Please check MongoDB configuration."
+            )
+    return mongodb_client
+
+
 @app.get("/")
 async def root():
     """Root endpoint"""
@@ -68,6 +86,10 @@ async def root():
         "version": "1.0.0",
         "endpoints": {
             "/extract-category": "POST - Upload a document to extract category information",
+            "/extract-category-batch": "POST - Upload multiple documents for batch processing",
+            "/documents": "GET - List all documents",
+            "/documents/{document_id}": "GET - Get a specific document",
+            "/statistics": "GET - Get collection statistics",
             "/health": "GET - Check API health status"
         }
     }
@@ -77,12 +99,19 @@ async def root():
 async def health_check():
     """Health check endpoint"""
     try:
-        client = get_gemini_client()
+        gemini = get_gemini_client()
+        mongo = get_mongodb_client()
+
+        # Test MongoDB connection
+        mongo.client.server_info()
+
         return {
             "status": "healthy",
             "service": "Document Category Extraction API",
             "gemini_client": "connected",
-            "model": client.model.model_name
+            "model": gemini.model.model_name,
+            "mongodb": "connected",
+            "database": mongo.database_name
         }
     except Exception as e:
         logger.error(f"Health check failed: {str(e)}")
@@ -142,9 +171,20 @@ async def extract_category(
 
         logger.info("Category extraction completed successfully")
 
+        # Get MongoDB client and save to database
+        mongo = get_mongodb_client()
+        document_id = mongo.save_extraction_result(
+            filename=file.filename,
+            content_type=file.content_type,
+            size_bytes=len(file_content),
+            extraction_result=result
+        )
+        logger.info(f"Saved to MongoDB with ID: {document_id}")
+
         # Add metadata
         response = {
             "status": "success",
+            "document_id": document_id,
             "file_metadata": {
                 "filename": file.filename,
                 "content_type": file.content_type,
@@ -183,6 +223,9 @@ async def extract_category_batch(
     results = []
     errors = []
 
+    # Get MongoDB client
+    mongo = get_mongodb_client()
+
     for idx, file in enumerate(files):
         try:
             logger.info(f"Processing file {idx + 1}/{len(files)}: {file.filename}")
@@ -209,7 +252,16 @@ async def extract_category_batch(
                 mime_type=file.content_type
             )
 
+            # Save to MongoDB
+            document_id = mongo.save_extraction_result(
+                filename=file.filename,
+                content_type=file.content_type,
+                size_bytes=len(file_content),
+                extraction_result=result
+            )
+
             results.append({
+                "document_id": document_id,
                 "filename": file.filename,
                 "content_type": file.content_type,
                 "size_bytes": len(file_content),
@@ -231,6 +283,98 @@ async def extract_category_batch(
         "results": results,
         "errors": errors if errors else None
     }
+
+
+@app.get("/documents")
+async def list_documents(
+    skip: int = 0,
+    limit: int = 100,
+    sort_by: str = "created_at"
+) -> Dict[str, Any]:
+    """
+    List all documents with pagination
+
+    Args:
+        skip: Number of documents to skip (default: 0)
+        limit: Maximum number of documents to return (default: 100)
+        sort_by: Field to sort by (default: created_at)
+
+    Returns:
+        List of documents
+    """
+    try:
+        mongo = get_mongodb_client()
+        documents = mongo.get_all_documents(skip=skip, limit=limit, sort_by=sort_by)
+
+        return {
+            "status": "success",
+            "count": len(documents),
+            "skip": skip,
+            "limit": limit,
+            "documents": documents
+        }
+    except Exception as e:
+        logger.error(f"Error listing documents: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error listing documents: {str(e)}"
+        )
+
+
+@app.get("/documents/{document_id}")
+async def get_document(document_id: str) -> Dict[str, Any]:
+    """
+    Get a specific document by ID
+
+    Args:
+        document_id: Document ID
+
+    Returns:
+        Document data
+    """
+    try:
+        mongo = get_mongodb_client()
+        document = mongo.get_document_by_id(document_id)
+
+        if not document:
+            raise HTTPException(status_code=404, detail="Document not found")
+
+        return {
+            "status": "success",
+            "document": document
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting document: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error getting document: {str(e)}"
+        )
+
+
+@app.get("/statistics")
+async def get_statistics() -> Dict[str, Any]:
+    """
+    Get collection statistics
+
+    Returns:
+        Statistics about the documents collection
+    """
+    try:
+        mongo = get_mongodb_client()
+        stats = mongo.get_statistics()
+
+        return {
+            "status": "success",
+            "statistics": stats
+        }
+    except Exception as e:
+        logger.error(f"Error getting statistics: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error getting statistics: {str(e)}"
+        )
 
 
 if __name__ == "__main__":
