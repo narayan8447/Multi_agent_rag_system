@@ -15,12 +15,11 @@ services:
       GOOGLE_API_KEY: ${GOOGLE_API_KEY}
 
       # MongoDB connection (connecting to host machine MongoDB)
-      MONGODB_URI: ${MONGODB_URI:-mongodb://host.docker.internal:27017/}
+      MONGODB_URI: ${MONGODB_URI}
 
       # Application settings
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    
     volumes:
       # Mount source code for development (comment out for production)
       - ./src:/app/src

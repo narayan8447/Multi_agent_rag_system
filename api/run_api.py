@@ -89,6 +89,8 @@ async def root():
             "/extract-category-batch": "POST - Upload multiple documents for batch processing",
             "/documents": "GET - List all documents",
             "/documents/{document_id}": "GET - Get a specific document",
+            "/documents/search/category/{category}": "GET - Search documents by category",
+            "/documents/search/language/{language}": "GET - Search documents by language",
             "/statistics": "GET - Get collection statistics",
             "/health": "GET - Check API health status"
         }
@@ -353,13 +355,92 @@ async def get_document(document_id: str) -> Dict[str, Any]:
         )
 
 
+@app.get("/documents/search/category/{category}")
+async def search_by_category(
+    category: str,
+    skip: int = 0,
+    limit: int = 100
+) -> Dict[str, Any]:
+    """
+    Search documents by category using MongoEngine
+
+    Args:
+        category: Category to search for
+        skip: Number of documents to skip (default: 0)
+        limit: Maximum number of documents to return (default: 100)
+
+    Returns:
+        List of matching documents
+    """
+    try:
+        mongo = get_mongodb_client()
+        documents = mongo.search_by_category(category=category, skip=skip, limit=limit)
+
+        return {
+            "status": "success",
+            "category": category,
+            "count": len(documents),
+            "skip": skip,
+            "limit": limit,
+            "documents": documents
+        }
+    except Exception as e:
+        logger.error(f"Error searching by category: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error searching by category: {str(e)}"
+        )
+
+
+@app.get("/documents/search/language/{language}")
+async def search_by_language(
+    language: str,
+    skip: int = 0,
+    limit: int = 100
+) -> Dict[str, Any]:
+    """
+    Search documents by language using MongoEngine
+
+    Args:
+        language: Language to search for
+        skip: Number of documents to skip (default: 0)
+        limit: Maximum number of documents to return (default: 100)
+
+    Returns:
+        List of matching documents
+    """
+    try:
+        mongo = get_mongodb_client()
+        documents = mongo.search_by_language(language=language, skip=skip, limit=limit)
+
+        return {
+            "status": "success",
+            "language": language,
+            "count": len(documents),
+            "skip": skip,
+            "limit": limit,
+            "documents": documents
+        }
+    except Exception as e:
+        logger.error(f"Error searching by language: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error searching by language: {str(e)}"
+        )
+
+
 @app.get("/statistics")
 async def get_statistics() -> Dict[str, Any]:
     """
-    Get collection statistics
+    Get collection statistics (enhanced with MongoEngine + PyMongo)
 
     Returns:
-        Statistics about the documents collection
+        Statistics about the documents collection including:
+        - Total documents
+        - Content type distribution
+        - Average file size
+        - Category distribution
+        - Language distribution
     """
     try:
         mongo = get_mongodb_client()

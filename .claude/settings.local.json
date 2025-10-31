@@ -6,7 +6,9 @@
       "Bash(docker exec:*)",
       "Bash(docker volume rm:*)",
       "Bash(docker-compose up:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(pip install:*)",
+      "Bash(find:*)"
     ],
     "deny": [],
     "ask": []
