@@ -1,0 +1,1 @@
+# (query , namespces  , top_p_document)> return documents  . pinecone api key
