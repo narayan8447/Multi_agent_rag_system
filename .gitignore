@@ -7,7 +7,7 @@ mongodb_data/
 mongodb_config/
 
 # Application data
-src/data/
+
 
 # ──────────────────────────────────────────────────────────────────────────────
 # 1) OS / global ignores (cross-platform)
@@ -104,7 +104,7 @@ final_project_report/_output/
 *.synctex.gz
 *.fdb_latexmk
 *.synctex(busy)
-*.pdf
+# *.pdf
 *.bbl
 *.blg
 
