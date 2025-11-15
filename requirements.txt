@@ -1,43 +1,16 @@
-# --- API requirements ---
+# external requirements
 click>=8.0.0
 python-dotenv>=0.5.1
+
+# API requirements
 fastapi>=0.104.0
 uvicorn[standard]>=0.24.0
 python-multipart>=0.0.6
+google-generativeai>=0.3.0
 python-magic>=0.4.27
 python-magic-bin>=0.4.14; sys_platform == 'win32'
-requests>=2.31.0
-httpx
 
-# --- Database ---
+# Database
 pymongo>=4.6.0
 mongoengine>=0.27.0
-
-# --- Agent & RAG Pipeline ---
-langchain
-langchain-core
-langchain-community
-langchain-ollama
-langchain-google-genai
-langgraph
-tavily-python
-
-# --- Pinecone (Corrected) ---
-pinecone
-
-# --- Re-ranker & Embedding Models ---
-sentence-transformers
-transformers
-torch
-
-# --- UI (Streamlit) ---
-streamlit
-
-# --- Graph Visualization ---
-grandalf
-
-# --- Utilities ---
-rich
-psutil
-pydantic
-typing-extensions
+requests>=2.31.0
