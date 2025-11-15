@@ -17,7 +17,7 @@ Complete guide for running the Document Category Extraction API with local Mongo
 1. Download MongoDB Community Server from [mongodb.com/try/download/community](https://www.mongodb.com/try/download/community)
 2. Install and run MongoDB as a Windows Service (default port: 27017)
 3. Verify it's running: Open Command Prompt and run `mongosh`
-
+git 
 **macOS (using Homebrew):**
 ```bash
 brew tap mongodb/brew
