@@ -7,7 +7,6 @@
 # Place your PDFs in the same directory as the script.
 
 
-
 import os
 import re
 import json
