@@ -1,7 +1,10 @@
 # app.py
 """
-Fully stable Streamlit UI for Multi-Agent RAG with
-persistent namespace selection and real-time references.
+Robust Streamlit UI for Multi-Agent RAG.
+Features:
+- Sidebar Namespace Selection
+- Persistent Chat History
+- Error-Resilient Imports
 """
 
 import sys
@@ -9,191 +12,194 @@ import os
 import datetime
 import streamlit as st
 from dotenv import load_dotenv
-
-# Disable TF spam
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
-
-# Import agent
-sys.path.append(os.path.abspath("src"))
-from src.genai.mutlagentic.graph import app
-from src.genai.retrivel.pince_ret import get_all_namespaces
 from langchain_core.messages import HumanMessage, AIMessage
 
+# ======================================================
+# 1. Configuration & Setup
+# ======================================================
+st.set_page_config(
+    page_title="Multi-Agent RAG System",
+    page_icon="🤖",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Load environment variables
 load_dotenv()
 
-# ======================================================
-# Utility: Extract References
-# ======================================================
-def extract_references(text):
-    if "## References" not in text:
-        return text, "## References\n- None"
-
-    content, rest = text.split("## References", 1)
-    refs = ["- " + line.strip(" -") for line in rest.split("\n") if line.strip()]
-    return content.strip(), "## References\n" + "\n".join(refs)
-
+# Add src to path if needed
+sys.path.append(os.path.abspath("src"))
 
 # ======================================================
-# Streamlit Setup
+# 2. Robust Imports
 # ======================================================
-st.set_page_config(page_title="Multi Agent System", layout="wide")
-st.title("Multi Agent System")
+# We wrap imports in try-except to prevent the entire app from crashing
+# and to give the user helpful feedback on what's missing.
+
+try:
+    # Corrected import path based on previous fixes
+    from src.genai.retrivel.pince_ret import get_all_namespaces
+except ImportError as e:
+    st.error(f"❌ Critical Import Error: Could not import `get_all_namespaces`. Details: {e}")
+    st.stop()
+
+try:
+    from src.genai.mutlagentic.graph import app as agent_app
+except ImportError as e:
+    st.error(f"❌ Critical Import Error: Could not import agent `app`. Details: {e}")
+    st.stop()
+
 
 # ======================================================
-# Session State Initialization
+# 3. Session State Management
 # ======================================================
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-if "references" not in st.session_state:
-    st.session_state.references = "## References\n- None"
-
-if "selected_namespaces" not in st.session_state:
-    st.session_state.selected_namespaces = []
-
-if "select_all_state" not in st.session_state:
-    st.session_state.select_all_state = False
-
-
-def clear_chat():
-    st.session_state.messages = []
-    st.session_state.references = "## References\n- None"
-    st.session_state.selected_namespaces = []
-    st.session_state.select_all_state = False
-
+# Initialize the multiselect widget's key in session state
+# This key "ns_picker" is what the multiselect widget will use directly
+if "ns_picker" not in st.session_state:
+    st.session_state.ns_picker = []
 
 # ======================================================
-# Layout
+# 4. Sidebar: Controls & Settings
 # ======================================================
-col1, col2, col3 = st.columns([0.22, 0.56, 0.22])
-
-# ======================================================
-# LEFT COLUMN — NAMESPACE SELECTOR
-# ======================================================
-with col1:
-    st.header("Namespaces")
-
+with st.sidebar:
+    st.title("⚙️ Configuration")
+    
+    st.subheader("Namespace Selection")
+    
+    # Fetch namespaces safely
     try:
-        all_ns = get_all_namespaces()
-    except:
-        all_ns = []
+        all_namespaces = get_all_namespaces()
+    except Exception as e:
+        st.error(f"Failed to fetch namespaces: {e}")
+        all_namespaces = []
 
-    # -------------------------------
-    # Select-All Toggle
-    # -------------------------------
-    select_all = st.checkbox(
-        "Select All",
-        value=st.session_state.select_all_state,
-        key="ns_select_all_toggle"
-    )
-
-    # -------------------------------
-    # HARD SYNC LOGIC (IMPORTANT)
-    # -------------------------------
-    if select_all:
-        # Only update if changed
-        if not st.session_state.select_all_state:
-            st.session_state.selected_namespaces = all_ns.copy()
-        st.session_state.select_all_state = True
+    if all_namespaces:
+        # ---------- SELECT ALL / CLEAR ALL BUTTONS ----------
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            if st.button("✅ Select All", use_container_width=True):
+                # Directly modify the widget's session state key
+                st.session_state.ns_picker = all_namespaces.copy()
+                st.rerun()
+        
+        with col2:
+            if st.button("❌ Clear All", use_container_width=True):
+                # Directly modify the widget's session state key
+                st.session_state.ns_picker = []
+                st.rerun()
+        
+        # ---------- MULTISELECT WIDGET ----------
+        # Using ONLY 'key' parameter - Streamlit manages state in st.session_state.ns_picker
+        # DO NOT use 'default' with 'key' - they conflict!
+        # The widget reads from and writes to st.session_state.ns_picker automatically
+        st.multiselect(
+            "Choose specific namespaces:",
+            options=all_namespaces,
+            key="ns_picker"
+        )
+        
+        # Get the current selection from session state (this is what the widget uses)
+        selected = st.session_state.ns_picker
+        
+        # Keep backwards compatibility with selected_namespaces for the agent
+        st.session_state.selected_namespaces = list(selected) if selected else []
+        
+        # ---------- STATUS DISPLAY ----------
+        if not selected:
+            st.info("ℹ️ No namespaces selected. The agent will attempt to auto-detect them from your query.")
+        else:
+            st.success(f"✅ {len(selected)} namespaces active.")
+            
     else:
-        # Only update the state when user unchecks
-        if st.session_state.select_all_state:
-            # Do not clear selection here
-            pass
-        st.session_state.select_all_state = False
+        st.warning("⚠️ No namespaces found in the index.")
 
-    # -------------------------------
-    # MULTISELECT (UI VALUE ONLY)
-    # -------------------------------
-    ui_select = st.multiselect(
-        "Select Namespaces:",
-        options=all_ns,
-        default=st.session_state.selected_namespaces,
-        key="ns_multiselect_ui",
-    )
-
-    # -------------------------------
-    # FINAL HARD-SYNC BACK TO STATE
-    # -------------------------------
-    if not select_all:  
-        # Sync only when select-all is off
-        st.session_state.selected_namespaces = ui_select.copy()
-
-    # Enforce UI to match state always
-    if set(ui_select) != set(st.session_state.selected_namespaces):
-        st.session_state.ns_multiselect_ui = st.session_state.selected_namespaces
-
-    st.info(
-        "If namespaces are selected, the agent ONLY searches those.\n"
-        "If none selected, agent auto-detects from query."
-    )
-
+    st.divider()
+    
+    # Clear Chat Button
+    if st.button("🗑️ Clear Chat History", use_container_width=True):
+        st.session_state.messages = []
+        st.rerun()
 
 # ======================================================
-# RIGHT COLUMN — REFERENCES
+# 5. Main Chat Interface
 # ======================================================
-with col3:
-    st.header("References")
-    with st.container(height=600):
-        st.markdown(st.session_state.references)
+st.title("🤖 Multi-Agent RAG System")
 
-
-# ======================================================
-# CENTER COLUMN — CHAT
-# ======================================================
-with col2:
-
-    # Clear button
-    _, btn = st.columns([0.8, 0.2])
-    with btn:
-        st.button("Clear Chat", on_click=clear_chat)
-
-    # Chat display
-    chat_box = st.container(height=600)
-    with chat_box:
-        for msg in st.session_state.messages:
-            if isinstance(msg, HumanMessage):
-                with st.chat_message("human"):
-                    st.write(msg.content)
+# Display Chat History
+for msg in st.session_state.messages:
+    if isinstance(msg, HumanMessage):
+        with st.chat_message("user"):
+            st.markdown(msg.content)
+    elif isinstance(msg, AIMessage):
+        with st.chat_message("assistant"):
+            # Split content and references if possible
+            content = msg.content
+            if "## References" in content:
+                main_text, refs = content.split("## References", 1)
+                st.markdown(main_text)
+                with st.expander("📚 References & Sources"):
+                    st.markdown(refs)
             else:
-                content, _ = extract_references(msg.content)
-                with st.chat_message("ai"):
-                    st.markdown(content)
-
-    # Chat input
-    user_query = st.chat_input("Type your question...")
-
-    if user_query:
-        st.session_state.messages.append(HumanMessage(content=user_query))
-
-        graph_input = {
-            "messages": st.session_state.messages,
-            "current_date": datetime.datetime.now().strftime("%Y-%m-%d"),
-            "loop_count": 0,
-            "max_loop_steps": 4,
-        }
-
-        # Inject namespaces
-        if st.session_state.selected_namespaces:
-            modified_query = (
-                f"User query: {user_query}\n"
-                f"User-selected namespaces: {st.session_state.selected_namespaces}"
-            )
-            graph_input["messages"][-1] = HumanMessage(content=modified_query)
-
-        # Run agent
-        with st.chat_message("ai"):
-            with st.spinner("Thinking..."):
-                try:
-                    out = app.invoke(graph_input)
-                    final = out["messages"][-1].content
-                except Exception as e:
-                    final = f"Agent Error: {e}"
-
-                content, refs = extract_references(final)
                 st.markdown(content)
 
-                st.session_state.messages.append(AIMessage(content=final))
-                st.session_state.references = refs
+# Chat Input
+if prompt := st.chat_input("Ask a question about the documents..."):
+    # 1. Display User Message
+    st.session_state.messages.append(HumanMessage(content=prompt))
+    with st.chat_message("user"):
+        st.markdown(prompt)
 
-        st.rerun()
+    # 2. Prepare Agent Input
+    graph_input = {
+        "messages": st.session_state.messages,
+        "current_date": datetime.datetime.now().strftime("%Y-%m-%d"),
+    }
+
+    # Inject namespaces if selected
+    if st.session_state.selected_namespaces:
+        # We append a system-like note to the last user message to guide the agent
+        # without altering the visible chat history too much.
+        # Alternatively, we can just rely on the agent's internal logic if it checks context.
+        # For now, let's append it to the query text sent to the graph, but not the display.
+        
+        # NOTE: To keep it simple and stateless for the graph, we modify the last message content *in the input payload only*
+        # or we can trust the agent tool to look at a separate config if we passed it.
+        # Since the graph expects "messages", let's modify the last message in the payload.
+        
+        last_msg = graph_input["messages"][-1]
+        modified_content = (
+            f"{last_msg.content}\n\n"
+            f"[System Note: The user has explicitly selected the following namespaces: "
+            f"{', '.join(st.session_state.selected_namespaces)}. "
+            f"Please prioritize searching within these.]"
+        )
+        # Create a temporary list for execution so we don't mutate the UI state
+        execution_messages = list(st.session_state.messages)[:-1] + [HumanMessage(content=modified_content)]
+        graph_input["messages"] = execution_messages
+
+    # 3. Run Agent
+    with st.chat_message("assistant"):
+        with st.spinner("Thinking..."):
+            try:
+                response = agent_app.invoke(graph_input)
+                final_msg = response["messages"][-1]
+                final_content = final_msg.content
+                
+                # Display Result
+                if "## References" in final_content:
+                    main_text, refs = final_content.split("## References", 1)
+                    st.markdown(main_text)
+                    with st.expander("📚 References & Sources"):
+                        st.markdown(refs)
+                else:
+                    st.markdown(final_content)
+                
+                # Save to History
+                st.session_state.messages.append(AIMessage(content=final_content))
+                
+            except Exception as e:
+                st.error(f"❌ An error occurred during execution: {e}")

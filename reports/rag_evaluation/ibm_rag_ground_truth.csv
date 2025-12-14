@@ -1,0 +1,101 @@
+question,chunk_ids
+"What is the publication date of the IBM 2025 Annual Report?",ibm_pdf009_page01_chunk001
+"On which exchange is IBM’s capital stock listed in the 2024 10-K report?",ibm_pdf004_page23_chunk001
+"What is IBM’s official corporate address as per the 2024 10-K?",ibm_pdf003_page06_chunk001
+"What is the Commission File Number for IBM in the annual reports?",ibm_pdf002_page36_chunk001
+"What is IBM’s IRS Employer Identification Number?",ibm_pdf003_page06_chunk001
+"What is IBM’s telephone number as given in the 2024 10-K report?",ibm_pdf007_page04_chunk001
+"What type of document is Form 10-K?",ibm_pdf005_page26_chunk001
+"Which IBM notes were due in 2025 according to the filings?",ibm_pdf007_page11_chunk002
+"What is the par value of IBM’s capital stock?",ibm_pdf004_page23_chunk001
+"What years of IBM annual reports are listed in the historical table?",ibm_pdf009_page04_chunk001
+"What is the earliest IBM annual report listed in the table?",ibm_pdf003_page04_chunk001
+"What is the size of the 2024 IBM annual report file?",ibm_pdf008_page04_chunk001
+"Which IBM annual reports were published in February 2023 and 2019?",ibm_pdf007_page01_chunk001
+"What is the publication date of the IBM 2017 Annual Report?",ibm_pdf005_page01_chunk001
+"What notes did IBM have due in 2027?",ibm_pdf007_page11_chunk002
+"Which stock exchanges list IBM’s capital stock?",ibm_pdf004_page05_chunk001
+"What is listed as IBM’s principal executive office ZIP code?",ibm_pdf004_page05_chunk001
+"What years between 2002 and 2024 have available IBM annual reports?",ibm_pdf009_page04_chunk001
+"What is the trading symbol for IBM’s capital stock?",ibm_pdf004_page23_chunk001
+"What is the title of the IBM Annual Report for 2023?",ibm_pdf007_page01_chunk001
+"Which IBM notes were due in 2031 according to the filings?",ibm_pdf007_page11_chunk002
+"Which IBM notes were due in 2032 according to the filings?",ibm_pdf007_page11_chunk002
+"When was the IBM 2018 annual report published?",ibm_pdf007_page04_chunk001
+"What is the IRS tax ID for IBM?",ibm_pdf004_page18_chunk002
+"Where are IBM’s principal offices located?",ibm_pdf008_page17_chunk001
+"How many IBM annual reports from the 2010s are listed?",ibm_pdf009_page04_chunk001
+"What is the file size of the 2013 IBM annual report?",ibm_pdf002_page36_chunk001
+"Which IBM notes extend past 2030?",ibm_pdf002_page04_chunk001
+"Which IBM annual reports were published on February 27th?",ibm_pdf007_page04_chunk001
+"What is the par value of IBM’s stock?",ibm_pdf004_page23_chunk001
+"Which IBM report lists notes due in 2028?",ibm_pdf007_page11_chunk002
+"What financial instruments are listed in IBM’s 2024 Form 10-K?",ibm_pdf009_page01_chunk001
+"Which notes appear in both the 2023 and 2024 filings?",ibm_pdf009_page24_chunk002
+"What report format is used for IBM Annual Reports from 2002–2024?",ibm_pdf007_page04_chunk001
+"What is the IBM 2024 Annual Report title?",ibm_pdf006_page01_chunk001
+"List the years shown in the historical annual report table for IBM.",ibm_pdf009_page04_chunk001
+"Which annual report file is 314kb in size?",ibm_pdf009_page05_chunk002
+"Which IBM 10-K mentions One New Orchard Road as the address?",ibm_pdf003_page06_chunk001
+"Which document shows 'UNITED STATES SECURITIES AND EXCHANGE COMMISSION' header?",ibm_pdf009_page05_chunk001
+"Which report lists IBM 31B among its notes?",ibm_pdf007_page04_chunk001
+"Which report lists IBM 27F among its notes?",ibm_pdf004_page04_chunk001
+"Which year's report was published on Feb 25th, 2020?",ibm_pdf004_page01_chunk001
+"Which year's report was published on Feb 28th, 2019?",ibm_pdf004_page30_chunk002
+"Which page contains the trading symbol 'IBM'?",ibm_pdf001_page01_chunk001
+"Which PDF chunk contains the 'QuickLinks' navigation text?",ibm_pdf008_page28_chunk002
+"Which chunk shows the ZIP code 10504 for IBM?",ibm_pdf003_page06_chunk001
+"Which chunk lists 'Form 10-K' for the year ended December 31, 2024?",ibm_pdf008_page27_chunk002
+"Which chunk shows the registrant's telephone number 914-499-1900?",ibm_pdf003_page05_chunk001
+"Which chunk lists 'Capital stock, par value $.20 per share'?",ibm_pdf004_page23_chunk001
+"Which chunk contains the label 'International Business Machines (IBM) 10-K' for 2023?",ibm_pdf001_page04_chunk001
+"Which chunk contains the 2017 annual report heading?",ibm_pdf003_page28_chunk001
+"Which chunk indicates reports available from 2002 to 2024?",ibm_pdf004_page30_chunk002
+"Which chunk mentions 'Historical Annual Reports 2002-2024'?",ibm_pdf004_page30_chunk002
+"Which chunk lists '2015 Annual Report - Feb 24th, 2015'?",ibm_pdf004_page30_chunk002
+"Which chunk mentions 'Form 10-K ANNUAL REPORT pursuant to Section 13 or 15 (d)'?",ibm_pdf005_page31_chunk001
+"Which chunk describes 'Securities registered pursuant to Section 12(b) of the Act'?",ibm_pdf001_page05_chunk001
+"Which chunk shows 'One New Orchard Road' as IBM address?",ibm_pdf003_page06_chunk001
+"Which chunk includes note '1-2360 (Commission file number)'?",ibm_pdf007_page25_chunk001
+"Which chunk lists '3.375% Notes due 2027'?",ibm_pdf008_page24_chunk002
+"Which chunk states 'International Business Machines Corporation (Exact name of registrant)'?",ibm_pdf008_page04_chunk001
+"Which chunk shows 'New York (State of Incorporation)'?",ibm_pdf005_page05_chunk001
+"Which chunk mentions the Chicago Stock Exchange?",ibm_pdf007_page05_chunk001
+"Which chunk lists '2019 Annual Report - Feb 26th, 2019' in the historical table?",ibm_pdf004_page28_chunk001
+"Which chunk shows an annual report published Feb 23rd, 2021?",ibm_pdf004_page30_chunk002
+"Which chunk indicates 'International Business Machines (IBM) Annual Report - Feb 27th, 2018'?",ibm_pdf008_page04_chunk001
+"Which chunk lists the 2010 report file size as 240kb?",ibm_pdf004_page05_chunk002
+"Which chunk includes the text 'Brought to you by' at the bottom of the historical table?",ibm_pdf008_page24_chunk002
+"Which chunk contains '2003 International Business Machines (IBM) 10-K Annual Report - Mar 10th, 2003'?",ibm_pdf005_page04_chunk001
+"Which chunk lists '2014 International Business Machines (IBM) 10-K Annual Report - Feb 25th, 2014'?",ibm_pdf008_page04_chunk001
+"Which chunk contains '2016 Annual Report - Feb 23rd, 2016'?",ibm_pdf004_page28_chunk001
+"Which chunk contains the 2020 report header 'FOR THE YEAR ENDED DECEMBER 31, 2019'?",ibm_pdf004_page30_chunk002
+"Which chunk shows 'Capital stock, par value $.20 per share IBM New York Stock Exchange'?",ibm_pdf004_page23_chunk001
+"Which chunk includes 'Indicate by check mark if the registrant is a well-known seasoned issuer'?",ibm_pdf008_page05_chunk002
+"Which chunk lists '2012 Annual Report - Feb 28th, 2012'?",ibm_pdf004_page30_chunk002
+"Which chunk has the 'Registrant’s telephone number' label?",ibm_pdf005_page30_chunk001
+"Which chunk contains the annual report title for 2022?",ibm_pdf007_page11_chunk002
+"Which chunk lists '1.250% Notes due 2023'?",ibm_pdf008_page24_chunk002
+"Which chunk mentions '2014 report size 247kb'?",ibm_pdf004_page05_chunk002
+"Which chunk contains the phrase 'Interactive Data File' in the context of filing compliance?",ibm_pdf006_page30_chunk001
+"Which chunk lists '2009 Annual Report - Feb 24th, 2009'?",ibm_pdf004_page30_chunk002
+"Which chunk includes '2011 Annual Report - Feb 22nd, 2011'?",ibm_pdf004_page30_chunk002
+"Which chunk shows '2015 International Business Machines (IBM) 10-K Annual Report - Feb 24th, 2015'?",ibm_pdf008_page04_chunk001
+"Which chunk lists multiple note due dates including 2025, 2026, 2027 in a single line?",ibm_pdf009_page24_chunk002
+"Which chunk contains the table header 'Year Report Size' for historical reports?",ibm_pdf005_page05_chunk002
+"Which chunk lists '2012 International Business Machines (IBM) 10-K Annual Report - Feb 28th, 2012'?",ibm_pdf007_page04_chunk001
+"Which chunk contains '2013 International Business Machines (IBM) 10-K Annual Report - Feb 26th, 2013'?",ibm_pdf002_page04_chunk001
+"Which chunk lists the 2021 annual report publication date as Feb 23rd, 2021?",ibm_pdf004_page30_chunk002
+"Which chunk includes 'Armonk, New York (Address of principal executive offices)'?",ibm_pdf006_page05_chunk001
+"Which chunk lists '0.950% Notes due 2025'?",ibm_pdf008_page24_chunk002
+"Which chunk lists '0.300% Notes due 2026'?",ibm_pdf008_page24_chunk002
+"Which chunk contains '1-2360 (Commission file number)' in the header?",ibm_pdf005_page30_chunk001
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
+"Which year's report includes the phrase 'Annual Report' in the header?",ibm_pdf004_page30_chunk002
