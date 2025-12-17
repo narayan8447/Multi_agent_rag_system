@@ -41,8 +41,8 @@ def query_pinecone(query: str, namespace: str, top_k: int = 3):
                 "id": match.id,
                 "score": match.score,
                 "namespace": namespace,
-                "source": meta.get("source_file", "Unknown"),
-                "text": meta.get("page_content", ""),
+                "source": meta.get("pdf_name", meta.get("source_file", "Unknown")),
+                "text": meta.get("text", meta.get("page_content", "")),
                 "page": page_label
             })
         return formatted

@@ -1,0 +1,2 @@
+pdf_name,docling_latency_s,docling_memory_mb,markitdown_latency_s,markitdown_memory_mb,pypdf_latency_s,pypdf_memory_mb
+EnerSys-2017-10K,1273.0704326629639,935.45703125,49.253132581710815,0.25,41.25320816040039,0.0
