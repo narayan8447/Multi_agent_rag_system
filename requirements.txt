@@ -18,6 +18,7 @@ langchain
 langchain-core
 langchain-community
 langchain-ollama
+langchain-groq
 langchain-google-genai
 langgraph
 tavily-python
@@ -41,3 +42,7 @@ rich
 psutil
 pydantic
 typing-extensions
+
+pdf2image
+PyPDF2
+poppler-utils

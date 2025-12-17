@@ -1,0 +1,602 @@
+[
+  {
+    "question": "What is the publication date of the IBM 2025 Annual Report?",
+    "chunk_ids": [
+      "ibm_pdf009_page01_chunk001"
+    ]
+  },
+  {
+    "question": "On which exchange is IBM’s capital stock listed in the 2024 10-K report?",
+    "chunk_ids": [
+      "ibm_pdf004_page23_chunk001"
+    ]
+  },
+  {
+    "question": "What is IBM’s official corporate address as per the 2024 10-K?",
+    "chunk_ids": [
+      "ibm_pdf003_page06_chunk001"
+    ]
+  },
+  {
+    "question": "What is the Commission File Number for IBM in the annual reports?",
+    "chunk_ids": [
+      "ibm_pdf002_page36_chunk001"
+    ]
+  },
+  {
+    "question": "What is IBM’s IRS Employer Identification Number?",
+    "chunk_ids": [
+      "ibm_pdf003_page06_chunk001"
+    ]
+  },
+  {
+    "question": "What is IBM’s telephone number as given in the 2024 10-K report?",
+    "chunk_ids": [
+      "ibm_pdf007_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What type of document is Form 10-K?",
+    "chunk_ids": [
+      "ibm_pdf005_page26_chunk001"
+    ]
+  },
+  {
+    "question": "Which IBM notes were due in 2025 according to the filings?",
+    "chunk_ids": [
+      "ibm_pdf007_page11_chunk002"
+    ]
+  },
+  {
+    "question": "What is the par value of IBM’s capital stock?",
+    "chunk_ids": [
+      "ibm_pdf004_page23_chunk001"
+    ]
+  },
+  {
+    "question": "What years of IBM annual reports are listed in the historical table?",
+    "chunk_ids": [
+      "ibm_pdf009_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the earliest IBM annual report listed in the table?",
+    "chunk_ids": [
+      "ibm_pdf003_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the size of the 2024 IBM annual report file?",
+    "chunk_ids": [
+      "ibm_pdf008_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which IBM annual reports were published in February 2023 and 2019?",
+    "chunk_ids": [
+      "ibm_pdf007_page01_chunk001"
+    ]
+  },
+  {
+    "question": "What is the publication date of the IBM 2017 Annual Report?",
+    "chunk_ids": [
+      "ibm_pdf005_page01_chunk001"
+    ]
+  },
+  {
+    "question": "What notes did IBM have due in 2027?",
+    "chunk_ids": [
+      "ibm_pdf007_page11_chunk002"
+    ]
+  },
+  {
+    "question": "Which stock exchanges list IBM’s capital stock?",
+    "chunk_ids": [
+      "ibm_pdf004_page05_chunk001"
+    ]
+  },
+  {
+    "question": "What is listed as IBM’s principal executive office ZIP code?",
+    "chunk_ids": [
+      "ibm_pdf004_page05_chunk001"
+    ]
+  },
+  {
+    "question": "What years between 2002 and 2024 have available IBM annual reports?",
+    "chunk_ids": [
+      "ibm_pdf009_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the trading symbol for IBM’s capital stock?",
+    "chunk_ids": [
+      "ibm_pdf004_page23_chunk001"
+    ]
+  },
+  {
+    "question": "What is the title of the IBM Annual Report for 2023?",
+    "chunk_ids": [
+      "ibm_pdf007_page01_chunk001"
+    ]
+  },
+  {
+    "question": "Which IBM notes were due in 2031 according to the filings?",
+    "chunk_ids": [
+      "ibm_pdf007_page11_chunk002"
+    ]
+  },
+  {
+    "question": "Which IBM notes were due in 2032 according to the filings?",
+    "chunk_ids": [
+      "ibm_pdf007_page11_chunk002"
+    ]
+  },
+  {
+    "question": "When was the IBM 2018 annual report published?",
+    "chunk_ids": [
+      "ibm_pdf007_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the IRS tax ID for IBM?",
+    "chunk_ids": [
+      "ibm_pdf004_page18_chunk002"
+    ]
+  },
+  {
+    "question": "Where are IBM’s principal offices located?",
+    "chunk_ids": [
+      "ibm_pdf008_page17_chunk001"
+    ]
+  },
+  {
+    "question": "How many IBM annual reports from the 2010s are listed?",
+    "chunk_ids": [
+      "ibm_pdf009_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the file size of the 2013 IBM annual report?",
+    "chunk_ids": [
+      "ibm_pdf002_page36_chunk001"
+    ]
+  },
+  {
+    "question": "Which IBM notes extend past 2030?",
+    "chunk_ids": [
+      "ibm_pdf002_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which IBM annual reports were published on February 27th?",
+    "chunk_ids": [
+      "ibm_pdf007_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the par value of IBM’s stock?",
+    "chunk_ids": [
+      "ibm_pdf004_page23_chunk001"
+    ]
+  },
+  {
+    "question": "Which IBM report lists notes due in 2028?",
+    "chunk_ids": [
+      "ibm_pdf007_page11_chunk002"
+    ]
+  },
+  {
+    "question": "What financial instruments are listed in IBM’s 2024 Form 10-K?",
+    "chunk_ids": [
+      "ibm_pdf009_page01_chunk001"
+    ]
+  },
+  {
+    "question": "Which notes appear in both the 2023 and 2024 filings?",
+    "chunk_ids": [
+      "ibm_pdf009_page24_chunk002"
+    ]
+  },
+  {
+    "question": "What report format is used for IBM Annual Reports from 2002–2024?",
+    "chunk_ids": [
+      "ibm_pdf007_page04_chunk001"
+    ]
+  },
+  {
+    "question": "What is the IBM 2024 Annual Report title?",
+    "chunk_ids": [
+      "ibm_pdf006_page01_chunk001"
+    ]
+  },
+  {
+    "question": "List the years shown in the historical annual report table for IBM.",
+    "chunk_ids": [
+      "ibm_pdf009_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which annual report file is 314kb in size?",
+    "chunk_ids": [
+      "ibm_pdf009_page05_chunk002"
+    ]
+  },
+  {
+    "question": "Which IBM 10-K mentions One New Orchard Road as the address?",
+    "chunk_ids": [
+      "ibm_pdf003_page06_chunk001"
+    ]
+  },
+  {
+    "question": "Which document shows 'UNITED STATES SECURITIES AND EXCHANGE COMMISSION' header?",
+    "chunk_ids": [
+      "ibm_pdf009_page05_chunk001"
+    ]
+  },
+  {
+    "question": "Which report lists IBM 31B among its notes?",
+    "chunk_ids": [
+      "ibm_pdf007_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which report lists IBM 27F among its notes?",
+    "chunk_ids": [
+      "ibm_pdf004_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which year's report was published on Feb 25th, 2020?",
+    "chunk_ids": [
+      "ibm_pdf004_page01_chunk001"
+    ]
+  },
+  {
+    "question": "Which year's report was published on Feb 28th, 2019?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which page contains the trading symbol 'IBM'?",
+    "chunk_ids": [
+      "ibm_pdf001_page01_chunk001"
+    ]
+  },
+  {
+    "question": "Which PDF chunk contains the 'QuickLinks' navigation text?",
+    "chunk_ids": [
+      "ibm_pdf008_page28_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk shows the ZIP code 10504 for IBM?",
+    "chunk_ids": [
+      "ibm_pdf003_page06_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists 'Form 10-K' for the year ended December 31, 2024?",
+    "chunk_ids": [
+      "ibm_pdf008_page27_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk shows the registrant's telephone number 914-499-1900?",
+    "chunk_ids": [
+      "ibm_pdf003_page05_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists 'Capital stock, par value $.20 per share'?",
+    "chunk_ids": [
+      "ibm_pdf004_page23_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk contains the label 'International Business Machines (IBM) 10-K' for 2023?",
+    "chunk_ids": [
+      "ibm_pdf001_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk contains the 2017 annual report heading?",
+    "chunk_ids": [
+      "ibm_pdf003_page28_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk indicates reports available from 2002 to 2024?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk mentions 'Historical Annual Reports 2002-2024'?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk lists '2015 Annual Report - Feb 24th, 2015'?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk mentions 'Form 10-K ANNUAL REPORT pursuant to Section 13 or 15 (d)'?",
+    "chunk_ids": [
+      "ibm_pdf005_page31_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk describes 'Securities registered pursuant to Section 12(b) of the Act'?",
+    "chunk_ids": [
+      "ibm_pdf001_page05_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk shows 'One New Orchard Road' as IBM address?",
+    "chunk_ids": [
+      "ibm_pdf003_page06_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk includes note '1-2360 (Commission file number)'?",
+    "chunk_ids": [
+      "ibm_pdf007_page25_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists '3.375% Notes due 2027'?",
+    "chunk_ids": [
+      "ibm_pdf008_page24_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk states 'International Business Machines Corporation (Exact name of registrant)'?",
+    "chunk_ids": [
+      "ibm_pdf008_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk shows 'New York (State of Incorporation)'?",
+    "chunk_ids": [
+      "ibm_pdf005_page05_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk mentions the Chicago Stock Exchange?",
+    "chunk_ids": [
+      "ibm_pdf007_page05_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists '2019 Annual Report - Feb 26th, 2019' in the historical table?",
+    "chunk_ids": [
+      "ibm_pdf004_page28_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk shows an annual report published Feb 23rd, 2021?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk indicates 'International Business Machines (IBM) Annual Report - Feb 27th, 2018'?",
+    "chunk_ids": [
+      "ibm_pdf008_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists the 2010 report file size as 240kb?",
+    "chunk_ids": [
+      "ibm_pdf004_page05_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk includes the text 'Brought to you by' at the bottom of the historical table?",
+    "chunk_ids": [
+      "ibm_pdf008_page24_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk contains '2003 International Business Machines (IBM) 10-K Annual Report - Mar 10th, 2003'?",
+    "chunk_ids": [
+      "ibm_pdf005_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists '2014 International Business Machines (IBM) 10-K Annual Report - Feb 25th, 2014'?",
+    "chunk_ids": [
+      "ibm_pdf008_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk contains '2016 Annual Report - Feb 23rd, 2016'?",
+    "chunk_ids": [
+      "ibm_pdf004_page28_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk contains the 2020 report header 'FOR THE YEAR ENDED DECEMBER 31, 2019'?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk shows 'Capital stock, par value $.20 per share IBM New York Stock Exchange'?",
+    "chunk_ids": [
+      "ibm_pdf004_page23_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk includes 'Indicate by check mark if the registrant is a well-known seasoned issuer'?",
+    "chunk_ids": [
+      "ibm_pdf008_page05_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk lists '2012 Annual Report - Feb 28th, 2012'?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk has the 'Registrant’s telephone number' label?",
+    "chunk_ids": [
+      "ibm_pdf005_page30_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk contains the annual report title for 2022?",
+    "chunk_ids": [
+      "ibm_pdf007_page11_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk lists '1.250% Notes due 2023'?",
+    "chunk_ids": [
+      "ibm_pdf008_page24_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk mentions '2014 report size 247kb'?",
+    "chunk_ids": [
+      "ibm_pdf004_page05_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk contains the phrase 'Interactive Data File' in the context of filing compliance?",
+    "chunk_ids": [
+      "ibm_pdf006_page30_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists '2009 Annual Report - Feb 24th, 2009'?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk includes '2011 Annual Report - Feb 22nd, 2011'?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk shows '2015 International Business Machines (IBM) 10-K Annual Report - Feb 24th, 2015'?",
+    "chunk_ids": [
+      "ibm_pdf008_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists multiple note due dates including 2025, 2026, 2027 in a single line?",
+    "chunk_ids": [
+      "ibm_pdf009_page24_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk contains the table header 'Year Report Size' for historical reports?",
+    "chunk_ids": [
+      "ibm_pdf005_page05_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk lists '2012 International Business Machines (IBM) 10-K Annual Report - Feb 28th, 2012'?",
+    "chunk_ids": [
+      "ibm_pdf007_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk contains '2013 International Business Machines (IBM) 10-K Annual Report - Feb 26th, 2013'?",
+    "chunk_ids": [
+      "ibm_pdf002_page04_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists the 2021 annual report publication date as Feb 23rd, 2021?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk includes 'Armonk, New York (Address of principal executive offices)'?",
+    "chunk_ids": [
+      "ibm_pdf006_page05_chunk001"
+    ]
+  },
+  {
+    "question": "Which chunk lists '0.950% Notes due 2025'?",
+    "chunk_ids": [
+      "ibm_pdf008_page24_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk lists '0.300% Notes due 2026'?",
+    "chunk_ids": [
+      "ibm_pdf008_page24_chunk002"
+    ]
+  },
+  {
+    "question": "Which chunk contains '1-2360 (Commission file number)' in the header?",
+    "chunk_ids": [
+      "ibm_pdf005_page30_chunk001"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  },
+  {
+    "question": "Which year's report includes the phrase 'Annual Report' in the header?",
+    "chunk_ids": [
+      "ibm_pdf004_page30_chunk002"
+    ]
+  }
+]

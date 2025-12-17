@@ -1,39 +1,86 @@
 # src/genai/llm.py
+"""
+LLM Module - Using Groq API for all LLM operations.
+Provides:
+- Agent Brain: For agentic reasoning and tool calling
+- RAG Summarizer: For document-based Q&A
+"""
 
 import os
-import requests
 import os.path
 from dotenv import load_dotenv
-from langchain_ollama import ChatOllama
+from langchain_groq import ChatGroq
+from langchain_core.messages import HumanMessage, SystemMessage
 from sentence_transformers import CrossEncoder
 from .retrivel.pince_ret import query_pinecone
 
 load_dotenv()
 
 # ---------------------------------------------------------------
+# GROQ MODEL CONFIGURATION
+# ---------------------------------------------------------------
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+if not GROQ_API_KEY:
+    print("⚠️ Warning: GROQ_API_KEY not found in environment variables.")
+
+
+# ---------------------------------------------------------------
 # MODEL DEFINITIONS
 # ---------------------------------------------------------------
+
+def get_groq_llm(model_name: str = None, temperature: float = 0):
+    """
+    Creates a ChatGroq instance with the specified model.
+    
+    Args:
+        model_name: The Groq model to use. Defaults to GROQ_MODEL env var.
+        temperature: Controls randomness (0 = deterministic, 1 = creative)
+    
+    Returns:
+        ChatGroq: Configured Groq LLM instance
+    """
+    if model_name is None:
+        model_name = GROQ_MODEL
+    
+    return ChatGroq(
+        model=model_name,
+        api_key=GROQ_API_KEY,
+        temperature=temperature,
+        max_tokens=None,
+        timeout=120,
+        max_retries=2,
+    )
+
 
 def get_agent_brain(model_name: str = None):
     """
     Initializes the primary "brain" LLM for agentic reasoning.
-    If model_name is None, it loads the default AGENT_BRAIN_MODEL.
+    Uses Groq API with openai/gpt-oss-120b model.
+    
+    Args:
+        model_name: Optional model override. Defaults to GROQ_MODEL.
+    
+    Returns:
+        ChatGroq: LLM configured for agent operations
     """
     if model_name is None:
-        model_name = os.getenv("AGENT_BRAIN_MODEL", "granite4:3b")
+        model_name = os.getenv("AGENT_BRAIN_MODEL", GROQ_MODEL)
     
-    OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-    return ChatOllama(model=model_name, base_url=OLLAMA_URL)
+    return get_groq_llm(model_name=model_name, temperature=0)
 
 
-def get_summarizer_llm_info():
+def get_summarizer_llm():
     """
-    Returns the model name and URL for the RAG summarizer.
+    Returns the ChatGroq instance for RAG summarization.
+    Uses the same Groq model but can be configured separately if needed.
+    
+    Returns:
+        ChatGroq: LLM configured for summarization
     """
-    model_name = os.getenv("OLLAMA_RAG_MODEL", "llama3.1:8b")
-    OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-    api_url = f"{OLLAMA_URL}/api/generate"
-    return model_name, api_url
+    model_name = os.getenv("SUMMARIZER_MODEL", GROQ_MODEL)
+    return get_groq_llm(model_name=model_name, temperature=0)
 
 
 # ---------------------------------------------------------------
@@ -53,8 +100,11 @@ except Exception as e:
 
 def query_ollama_rag(query: str, namespace: str, top_k: int = 3, rerank_top_n: int = 20):
     """
-    Retrieve, RE-RANK, and summarize relevant chunks.
+    Retrieve, RE-RANK, and summarize relevant chunks using Groq.
     Appends a formatted list of sources to the final answer.
+    
+    Note: Function name kept as 'query_ollama_rag' for backward compatibility,
+    but now uses Groq API instead of Ollama.
     """
     if reranker is None:
         return "Error: Re-ranker model is not available. Please check installation."
@@ -75,12 +125,19 @@ def query_ollama_rag(query: str, namespace: str, top_k: int = 3, rerank_top_n: i
         f"Source: {r['source']}\nPage: {r['page']}\nText:\n{r['text']}" for r in final_results
     ])
 
-    prompt = f"""
-You are a financial analysis assistant. Your role is to provide clear, simple, and well-structured answers based *only* on the provided context.
-You must follow the formatting guide exactly.
+    system_prompt = """You are a financial analysis assistant. Your role is to provide EXTREMELY CONCISE and direct answers based *only* on the provided context.
 
----
-CONTEXT:
+INSTRUCTIONS:
+1. ANSWER LIMIT: 3-4 SENTENCES MAX. Be direct. No fluff.
+2. Base your answer strictly on the text provided in the CONTEXT.
+3. If the context does not contain the answer, reply with: "The provided documents do not contain this information."
+4. FOLLOW FORMATTING:
+   - Use headings (##) and bullet points (`- `) for lists.
+   - NO double asterisks (**text**) for bolding. Plain text only.
+   - NO LaTeX. Explain math simply.
+   - Tables: Text left-aligned, numbers right-aligned."""
+
+    user_prompt = f"""CONTEXT:
 {context}
 
 ---
@@ -88,36 +145,20 @@ QUESTION:
 {query}
 
 ---
-FORMATTING GUIDE:
-- Structure: Use markdown headings (e.g., ## Heading) for main sections and bullet points (`- Point 1`) for lists.
-- Language: Use simple, clear English. Elaborate on key points.
-- Bolding: **DO NOT** use double asterisks (`**text**`). All output must be plain text.
-- Tables: If you use a table, format it cleanly using markdown.
-  - Text columns must be left-aligned.
-  - Number columns (like revenue, percentages) must be right-aligned.
-- Calculations: **DO NOT** use LaTeX (e.g., \frac, \approx). Explain all math in plain English.
-  
-  Example of a good calculation:
-  "To find the profit margin, we divide the Net Income ($2.5 bn) by the Revenue ($10.0 bn), which equals 0.25, or 25%."
-
----
-INSTRUCTIONS:
-1.  Base your answer strictly on the text provided in the CONTEXT.
-2.  If the context does not contain the answer, reply with: "The provided documents do not contain this information."
-3.  Follow the FORMATTING GUIDE exactly.
-
----
-FINAL ANSWER:
-"""
-
-    OLLAMA_MODEL, OLLAMA_API_URL = get_summarizer_llm_info()
-    payload = {"model": OLLAMA_MODEL, "prompt": prompt, "stream": False}
+FINAL ANSWER:"""
 
     try:
-        response = requests.post(OLLAMA_API_URL, json=payload, timeout=120)
-        response.raise_for_status()
-        summary_text = response.json().get("response", "No response field in Ollama output.")
+        # Use Groq LLM for summarization
+        summarizer_llm = get_summarizer_llm()
+        messages = [
+            SystemMessage(content=system_prompt),
+            HumanMessage(content=user_prompt)
+        ]
+        
+        response = summarizer_llm.invoke(messages)
+        summary_text = response.content
 
+        # Build references
         sources_used = {}
         for r in final_results:
             file_name = os.path.basename(r['source']) 
@@ -134,5 +175,5 @@ FINAL ANSWER:
 """
         return final_answer
 
-    except requests.exceptions.RequestException as e:
-        return f"Ollama API error: {e}"
+    except Exception as e:
+        return f"Groq API error: {e}"
