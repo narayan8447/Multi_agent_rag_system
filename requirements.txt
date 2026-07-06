@@ -45,4 +45,3 @@ typing-extensions
 
 pdf2image
 PyPDF2
-poppler-utils
