@@ -168,6 +168,8 @@ env/
 
 # Keep .env.example but ignore .env
 .env
+.streamlit/secrets.toml
+.streamlit/secrets.toml.*
 
 # Conda environment
 .conda/
